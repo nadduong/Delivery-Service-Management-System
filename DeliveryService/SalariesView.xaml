@@ -1,0 +1,51 @@
+<UserControl x:Class="DeliveryService.SalariesView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DeliveryService"
+        mc:Ignorable="d"
+        d:DesignHeight="600" d:DesignWidth="800">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Text="Quản lý lương nhân viên" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- Controls -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                <TextBlock Text="Tháng:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="cbMonth" Width="80" SelectedIndex="7"/>
+                <TextBlock Text="Năm:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                <ComboBox x:Name="cbYear" Width="80"/>
+            </StackPanel>
+            
+            <Button Content="💰 Tính lương" Width="120" Height="30" Margin="5" Click="btnCalculateSalary_Click"
+                    Background="#27ae60" Foreground="White" BorderThickness="0"/>
+            <Button Content="🔄 Làm mới" Width="100" Height="30" Margin="5" Click="btnRefresh_Click"
+                    Background="#3498db" Foreground="White" BorderThickness="0"/>
+            <Button Content="📊 Xuất Excel" Width="120" Height="30" Margin="5" Click="btnExportExcel_Click"
+                    Background="#f39c12" Foreground="White" BorderThickness="0"/>
+        </StackPanel>
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="dgSalaries" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserAddRows="False" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Salary ID" Binding="{Binding SalaryId}" Width="80"/>
+                <DataGridTextColumn Header="Nhân viên" Binding="{Binding User.FullName}" Width="150"/>
+                <DataGridTextColumn Header="Tháng" Binding="{Binding Month}" Width="60"/>
+                <DataGridTextColumn Header="Năm" Binding="{Binding Year}" Width="60"/>
+                <DataGridTextColumn Header="Tổng khối lượng (kg)" Binding="{Binding TotalWeight}" Width="150"/>
+                <DataGridTextColumn Header="Lương (VNĐ)" Binding="{Binding SalaryAmount, StringFormat=N0}" Width="120"/>
+                <DataGridTextColumn Header="Đơn giá" Binding="{Binding UnitPrice, StringFormat=N0}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
